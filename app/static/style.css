@@ -100,6 +100,55 @@ input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
 .badge.claim-invalid { background: #fee2e2; color: #991b1b; }
 .badge.claim-none { background: #e5e7eb; color: #4b5563; }
 
+/* 滚动换镜像演练 */
+.rollout-card { border-left: 5px solid #7c3aed; }
+.hidden { display: none; }
+.ro-head {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.ro-images { font-size: 14px; font-weight: 600; margin-left: 8px; }
+.ro-meta { font-size: 12px; color: #6b7280; }
+.badge.ro-active { background: #ede9fe; color: #5b21b6; }
+.badge.ro-done { background: #dcfce7; color: #166534; }
+.ro-gauges {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 14px;
+}
+.ro-gauges .gauge {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+}
+.ro-gauges .gauge-bad { border-color: #dc2626; background: #fef2f2; }
+.ro-gauges .v small { font-size: 12px; font-weight: 400; color: #6b7280; }
+.ro-banner {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px;
+}
+.ro-safe { background: #eff6ff; border: 1px solid #bfdbfe; }
+.ro-wait { background: #fffbeb; border: 1px solid #fde68a; }
+.ro-finished { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.ro-pods {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px; margin-bottom: 10px;
+}
+.ro-pod {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;
+  background: #fff;
+}
+.ro-pod-old { border-left: 4px solid #d97706; }
+.ro-pod-new { border-left: 4px solid #7c3aed; }
+.ro-pod-name { font-size: 13px; font-weight: 600; flex: 1; }
+.badge.pod-ready { background: #dcfce7; color: #166534; }
+.badge.pod-pending { background: #fef3c7; color: #92400e; }
+.badge.pod-terminating { background: #ffedd5; color: #c2410c; }
+.badge.pod-exited { background: #e5e7eb; color: #6b7280; }
+.btn.mini { padding: 4px 10px; font-size: 12px; background: #2563eb; color: #fff; }
+.btn.mini:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:disabled.mini, .btn.mini:disabled { background: #93c5fd; }
+.tag-actor-rollout { color: #6d28d9; }
+
 .poll-dot {
   display: inline-block;
   width: 9px; height: 9px;
@@ -145,5 +194,6 @@ table.events th { color: #6b7280; font-weight: 600; font-size: 12px; }
 @media (max-width: 760px) {
   .state-grid { grid-template-columns: 1fr; }
   .state-grid .span2 { grid-column: span 1; }
+  .ro-gauges { grid-template-columns: 1fr 1fr; }
   input[type="text"], input[type="number"] { min-width: 0; width: 100%; }
 }

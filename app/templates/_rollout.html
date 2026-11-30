@@ -1,0 +1,29 @@
+{# 滚动换镜像演练面板：pipeline 页可操作，总览页只读（由 JS 按 ROLE 控制按钮） #}
+<section class="card rollout-card" id="rollout-card">
+  <h3>3. 滚动换镜像演练（Rolling Update）</h3>
+
+  {# ---------- 开局表单（无演练时显示） ---------- #}
+  <div id="rollout-start-box">
+    <p class="hint">
+      沿用当前镜像与副本数开局：旧 Pod 开局全部视为已就绪。每次推进一步只做一件事——
+      <b>创建一个新 Pod</b> 或 <b>让一个旧 Pod 开始终止</b>，全程守住
+      「占用 ≤ Pod 总量上限」与「就绪数 ≥ 最低就绪数」两条红线。
+      待就绪与终止中的 Pod 都占名额；旧 Pod 开始终止即不计入就绪，确认退出才腾名额；
+      新 Pod 最多建到开局副本数。预算无解会拒绝开局；演练期间普通发布与伸缩冻结，重启服务后可继续。
+    </p>
+    <div class="form-row">
+      <label>新镜像 image <input type="text" id="ro-image" placeholder="registry.example/app:2.0.0"></label>
+    </div>
+    <div class="form-row">
+      <label>Pod 总量上限 max_pods <input type="number" id="ro-max-pods" min="1" step="1" placeholder="例如 4"></label>
+      <label>最低就绪数 min_ready <input type="number" id="ro-min-ready" min="1" step="1" placeholder="例如 3"></label>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="ro-start-btn">开始滚动换镜像演练</button>
+    </div>
+    <p class="hint" id="ro-start-hint"></p>
+  </div>
+
+  {# ---------- 进行中 / 已完成视图（JS 渲染） ---------- #}
+  <div id="rollout-view-box" class="hidden"></div>
+</section>
